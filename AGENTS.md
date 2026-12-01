@@ -7,7 +7,7 @@
 - 取得制限は `src/access-policy.mjs` を正本とし、変更時は [CONTRIBUTING.md](CONTRIBUTING.md) のダミーCLIによる実stdio検証で、許可集合・期限・取得回数と一覧の絞り込みを確認する。
 - 実行入口とサブコマンドは `src/cli.mjs`、Proton Pass CLIの検出・公式配布物の導入は `src/setup.mjs` を変更し、`test/cli.test.mjs`・`test/setup.test.mjs` で副作用境界を確認する。
 - 一時フィールドの受け渡しは `src/handoff-*.mjs` を変更する。Windows ACL、排他利用、使用後・期限・異常終了時の回収をダミーのMCP接続と実IABで確認する。作成・回収ツールのローカル書込みは `readOnlyHint: false` で表し、Proton側の操作は読み取り専用を維持する。
-- Bun 1.4.4 以降の JavaScript ESM を使う。npx 互換として Node.js 22 以降も維持する。バージョンと配布設定の正本は `package.json`、依存解決の正本は `pnpm-lock.yaml` とする。
+- Bun 1.4.5 以降の JavaScript ESM を使う。npx 互換として Node.js 22 以降も維持する。バージョンと配布設定の正本は `package.json`、依存解決の正本は `pnpm-lock.yaml` とする。
 - 依存更新の自動化は `.github/dependabot.yml` を正本とし、npm と GitHub Actions を週次で確認する。minor・patch 更新は ecosystem ごとにまとめ、major 更新は個別に扱う。依存解決では pnpm の既定と同じ公開後24時間待機を `bunfig.toml` で維持する。
 
 ## 必須検証

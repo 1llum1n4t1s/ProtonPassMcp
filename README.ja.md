@@ -4,7 +4,7 @@
 
 既存の `pass-cli` 認証セッションを使って、MCPクライアントからProton Passを検索するローカルMCPサーバーです。Proton公式の製品ではありません。
 
-Node.js を使わない場合は Bun 1.4.4 以降をインストールし、以下の `"command": "npx"` と `"args": ["--yes", "@kagayoi/proton-pass-mcp@latest"]` をそれぞれ `"command": "bunx"` と `"args": ["--bun", "@kagayoi/proton-pass-mcp@latest"]` に変更してください（コマンドでは `bunx --bun @kagayoi/proton-pass-mcp@latest`）。`--bun` は Node.js の代わりに Bun で実行するために必要です。既存の `npx` 設定も Node.js 22 以降で利用できます。
+Node.js を使わない場合は Bun 1.4.5 以降をインストールし、以下の `"command": "npx"` と `"args": ["--yes", "@kagayoi/proton-pass-mcp@latest"]` をそれぞれ `"command": "bunx"` と `"args": ["--bun", "@kagayoi/proton-pass-mcp@latest"]` に変更してください（コマンドでは `bunx --bun @kagayoi/proton-pass-mcp@latest`）。`--bun` は Node.js の代わりに Bun で実行するために必要です。既存の `npx` 設定も Node.js 22 以降で利用できます。
 
 ## 利用できる機能
 

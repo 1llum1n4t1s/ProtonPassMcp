@@ -4,7 +4,7 @@
 
 一个本地 MCP 服务器，让 MCP 客户端通过已有的 `pass-cli` 认证会话搜索 Proton Pass。它不是 Proton 官方产品。
 
-如果不使用 Node.js，请安装 Bun 1.4.4 或更高版本，并将下面的 `"command": "npx"` 和 `"args": ["--yes", "@kagayoi/proton-pass-mcp@latest"]` 分别改为 `"command": "bunx"` 和 `"args": ["--bun", "@kagayoi/proton-pass-mcp@latest"]`（作为命令为 `bunx --bun @kagayoi/proton-pass-mcp@latest`）。必须使用 `--bun`，才能用 Bun 而不是 Node.js 运行。现有的 `npx` 配置在 Node.js 22 或更高版本上也可继续使用。
+如果不使用 Node.js，请安装 Bun 1.4.5 或更高版本，并将下面的 `"command": "npx"` 和 `"args": ["--yes", "@kagayoi/proton-pass-mcp@latest"]` 分别改为 `"command": "bunx"` 和 `"args": ["--bun", "@kagayoi/proton-pass-mcp@latest"]`（作为命令为 `bunx --bun @kagayoi/proton-pass-mcp@latest`）。必须使用 `--bun`，才能用 Bun 而不是 Node.js 运行。现有的 `npx` 配置在 Node.js 22 或更高版本上也可继续使用。
 
 ## 功能
 

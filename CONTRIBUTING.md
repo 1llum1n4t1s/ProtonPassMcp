@@ -1,6 +1,6 @@
 # 開発・検証
 
-Bun 1.4.4以降を使います。Node.js 22以降による既存のnpx利用も維持します。
+Bun 1.4.5以降を使います。Node.js 22以降による既存のnpx利用も維持します。
 
 依存の新規解決は `bunfig.toml` で pnpm 12 の既定と同じ公開後24時間以上経過したバージョンに制限します。固定済み lockfile のインストールはこの待機の対象外です。`pnpm-lock.yaml` を正本とし、Bun はインストール時にメモリー内で移行します。`--no-save` により別の lockfile は作りません。Dependabot は npm ecosystem としてバージョン更新・セキュリティ修正 PR を扱います。依存更新時には pnpm で manifest と lockfile を同期し、`bun audit` も確認します。
 
