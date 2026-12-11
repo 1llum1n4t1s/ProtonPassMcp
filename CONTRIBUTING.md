@@ -2,7 +2,7 @@
 
 Bun 1.4.5以降を使います。Node.js 22以降による既存のnpx利用も維持します。
 
-依存の新規解決は `bunfig.toml` で公開後24時間以上経過したバージョンに制限します。固定済み lockfile のインストールはこの待機の対象外です。`bun.lock` を正本とします。Dependabot は npm ecosystem としてバージョン更新・セキュリティ修正 PR を扱います。依存更新時には `bun install` で manifest と lockfile を同期し、`bun audit` も確認します。
+依存の新規解決は `bunfig.toml` で公開後24時間以上経過したバージョンに制限します。固定済み lockfile のインストールはこの待機の対象外です。`bun.lock` を正本とします。Dependabot は bun ecosystem としてバージョン更新・セキュリティ修正 PR を扱います。依存更新時には `bun install` で manifest と lockfile を同期し、`bun audit` も確認します。
 
 ```powershell
 bun install --frozen-lockfile
