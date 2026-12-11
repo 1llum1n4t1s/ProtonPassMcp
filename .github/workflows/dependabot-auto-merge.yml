@@ -117,8 +117,7 @@ jobs:
               ? Object.fromEntries(Object.keys(item).sort().map(name => [name, item[name]])) : item);
             const protectedSection = manifest => canonicalJson({
               overrides: manifest.overrides, resolutions: manifest.resolutions, patchedDependencies: manifest.patchedDependencies,
-              pnpmOverrides: manifest.pnpm?.overrides, pnpmPatchedDependencies: manifest.pnpm?.patchedDependencies,
-              pnpmPackageExtensions: manifest.pnpm?.packageExtensions,
+              trustedDependencies: manifest.trustedDependencies,
             });
             async function changesProtectedDependencies(file, baseSha, sha) {
               if (/(^|\/)patches\//.test(file.filename)) return true;

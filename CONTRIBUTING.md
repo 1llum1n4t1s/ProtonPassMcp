@@ -2,10 +2,10 @@
 
 Bun 1.4.5以降を使います。Node.js 22以降による既存のnpx利用も維持します。
 
-依存の新規解決は `bunfig.toml` で pnpm 12 の既定と同じ公開後24時間以上経過したバージョンに制限します。固定済み lockfile のインストールはこの待機の対象外です。`pnpm-lock.yaml` を正本とし、Bun はインストール時にメモリー内で移行します。`--no-save` により別の lockfile は作りません。Dependabot は npm ecosystem としてバージョン更新・セキュリティ修正 PR を扱います。依存更新時には pnpm で manifest と lockfile を同期し、`bun audit` も確認します。
+依存の新規解決は `bunfig.toml` で公開後24時間以上経過したバージョンに制限します。固定済み lockfile のインストールはこの待機の対象外です。`bun.lock` を正本とします。Dependabot は npm ecosystem としてバージョン更新・セキュリティ修正 PR を扱います。依存更新時には `bun install` で manifest と lockfile を同期し、`bun audit` も確認します。
 
 ```powershell
-bun install --frozen-lockfile --no-save
+bun install --frozen-lockfile
 bun test
 ```
 
@@ -21,7 +21,7 @@ bun test
 
 公開は `.github/workflows/publish.yml` からGitHub OIDC Trusted Publishingを使います。main のコミットに付け `package.json` と一致する軽量タグ `v<version>` をpushすると（release ブランチと GitHub Release は使いません）、依存解決・配布確認・BunとNode.jsのテストを実行します。生成したnpmアーカイブを一度読み込み、manifest全体・許可した全ファイルの内容と種類・重複・CLIの実行権限・READMEの固定バージョンを確認し、同じバイト列のSHA-512を算出します。欠落や改ざんなどの不正なアーカイブを拒否するテストも実行し、公開直前にハッシュを再確認して同じアーカイブを公開します。再開時は同じタグを `--ref` に指定してworkflow_dispatchを実行します。公開済みバージョンはSHA-512とprovenance掲載形式が一致する場合だけ再公開を省略し、内容が異なる場合は停止します。
 
-公開workflowのcheckoutはnative gitと一時的な認証ヘッダーを使い、Git設定へ認証情報を保存しません。SHA固定の公式 setup-bun Action で Bun を準備し、Node.js 26.13.0 と対応下限の 22.0.0 でも既存の利用経路をテストします。これらのAction自体もGitHub ActionsランナーのNode.jsを使います。
+公開workflowのcheckoutはnative gitと一時的な認証ヘッダーを使い、Git設定へ認証情報を保存しません。SHA固定の公式 setup-bun Action で Bun を準備し、Node.js 26.15.0 と対応下限の 22.0.0 でも既存の利用経路をテストします。これらのAction自体もGitHub ActionsランナーのNode.jsを使います。
 
 公開処理は scripts/Publish-Npm.ps1 を入口とし、PowerShell 7.4以降のAdd-Typeが同梱C#をメモリー内でコンパイルします。npm Trusted Publishingとprovenanceのcloud-hosted build要件に合わせ、publish.ymlのinstall・既存テスト・pack・配布内容とSHA-512検証・公開をGitHub-hosted ubuntu-latestで実行します。通常のdependency-validationはM3 Linux ARM64を使います。同じtarballを作り直さず公開し、保存npm公開tokenは使いません。既存のworkflow filenameとタグ起動・手動再実行の条件、npm側のTrusted Publisher登録を維持します。
 

@@ -16,6 +16,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "type": "module",
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "start": "bun --no-env-file --no-install src/cli.mjs",
     "start:node": "node src/cli.mjs",
